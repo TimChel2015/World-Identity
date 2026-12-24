@@ -1,0 +1,105 @@
+
+<div class="stars"></div>
+
+<header class="header">
+  <div class="logo">
+    <span class="logo-icon">🌍</span>
+    <div>
+      <h1>WORLD IDENTITY</h1>
+      <span class="subtitle">Твой мир. Твоя история.</span>
+    </div>
+  </div>
+
+  <div id="playerProfile" class="profile hidden">
+    <img id="playerFlag" alt="Флаг">
+    <div>
+      <small>Твоя страна</small>
+      <strong id="playerCountry"></strong>
+    </div>
+    <button id="changeCountry">Изменить</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="tag">✦ EXPLORE THE WORLD</div>
+    <h2>Где начинается твоя история?</h2>
+    <p id="instruction">
+      Исследуй мир и выбери свою родную страну.
+    </p>
+  </section>
+
+  <section class="map-container">
+    <div class="map-toolbar">
+      <span><i class="status-dot"></i> WORLD MAP</span>
+      <input id="search" type="search"
+             placeholder="Найти страну...">
+    </div>
+
+    <div id="map">
+      <svg id="worldMap" viewBox="0 0 1200 650"></svg>
+      <div id="loading">🌐 Загрузка мира...</div>
+    </div>
+
+    <div class="map-controls">
+      <button id="zoomIn" title="Приблизить">+</button>
+      <button id="zoomOut" title="Отдалить">−</button>
+      <button id="resetZoom" title="Сбросить масштаб">⌂</button>
+    </div>
+
+    <div id="tooltip"></div>
+
+    <div class="map-footer">
+      <span id="countryCount">Загрузка стран...</span>
+      <span>Нажми на территорию страны</span>
+    </div>
+  </section>
+
+  <div id="searchResults"></div>
+
+  <section id="countryPanel" class="country-panel hidden">
+    <button id="closePanel" class="close">×</button>
+
+    <div class="country-heading">
+      <img id="countryFlag" alt="Флаг страны">
+      <div>
+        <small>ОТКРОЙ СВОЙ МИР</small>
+        <h2 id="countryName"></h2>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>🏛️ Столица</span>
+        <strong id="capital"></strong>
+      </div>
+      <div class="stat">
+        <span>👥 Население</span>
+        <strong id="population"></strong>
+      </div>
+      <div class="stat">
+        <span>🌎 Регион</span>
+        <strong id="region"></strong>
+      </div>
+      <div class="stat">
+        <span>📐 Площадь</span>
+        <strong id="area"></strong>
+      </div>
+    </div>
+
+    <button id="selectCountry" class="primary-button">
+      Выбрать эту страну
+    </button>
+  </section>
+</main>
+
+<div id="notification" role="status"></div>
+
+<footer>
+  WORLD IDENTITY © 2026
+  <br>
+  Один мир — тысячи историй
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
