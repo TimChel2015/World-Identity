@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>World Identity</title>
   <link rel="stylesheet" href="./style.css">
+  <style>
+    /* All unselected map markers share the same blue color. */
+    #worldMap .special-marker:not(.selected):not(.active):not(:hover) {
+      fill: #7dd3fc;
+      stroke: #09172a;
+      stroke-width: 0.7px;
+    }
+  </style>
 </head>
 <body>
 <div class="stars"></div>
@@ -45,7 +53,7 @@
     <div id="tooltip"></div>
     <div class="map-footer">
       <span id="countryCount">Загрузка стран...</span>
-      <span>Нажми на территорию · <b style="color:#bc83ff">●</b> микронации</span>
+      <span>Нажми на территорию или голубую точку</span>
     </div>
   </section>
   <div id="searchResults"></div>
