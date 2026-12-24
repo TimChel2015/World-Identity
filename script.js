@@ -107,6 +107,14 @@ async function loadWorld() {
       world.objects.countries
     ).features;
 
+    // In this game, Cyprus is a single selectable territory.
+    const cyprusParts = world.objects.countries.geometries.filter(g => g.properties.name === "Cyprus" || g.properties.name === "N. Cyprus");
+    if (cyprusParts.length === 2) {
+      const combined = topojson.merge(world, cyprusParts);
+      features = features.filter(f => f.properties.name !== "Cyprus" && f.properties.name !== "N. Cyprus");
+      features.push({type: "Feature", id: "196", properties: {name: "Cyprus"}, geometry: combined});
+    }
+
     features.forEach(feature => {
       const country =
         byCode.get(numericCode(feature.id))
@@ -265,7 +273,7 @@ function drawSmallCountries() {
   mapLayer.selectAll(".country-marker")
     .data(small)
     .join("circle")
-    .attr("class", country => "country-marker" + (country.special ? " special-marker" : ""))
+    .attr("class", country => "country-marker" + (country.special && country.cca3 !== "XSOM" ? " special-marker" : ""))
     .attr("cx", country =>
       projection(smallLocations[country.cca3])[0]
     )
@@ -858,8 +866,7 @@ const embeddedCountries = [
 {"name":{"common":"Molossia","official":"Molossia"},"cca2":"XMOL","cca3":"XMOL","capital":["Бонгго (заявленная столица)"],"population":null,"area":null,"region":"Americas","translations":{"rus":{"common":"Молоссия"}},"latlng":[39.3,-119.55],"flags":{"svg":"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Molossia.svg"},"status":"Самопровозглашённая микронация; не признана суверенным государством","fact":"Молоссия — частная микронация в американском штате Невада, недалеко от города Дейтон.","aliases":["Республика Молоссия","Молосия"],"special":true},
 {"name":{"common":"Conch Republic","official":"Conch Republic"},"cca2":"XCON","cca3":"XCON","capital":["Ки-Уэст (символический центр)"],"population":null,"area":null,"region":"Americas","translations":{"rus":{"common":"Республика Конк"}},"latlng":[24.55,-81.78],"flags":{"svg":"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Conch%20Republic.svg"},"status":"Символическая микронация на территории США","fact":"В 1982 году Ки-Уэст символически объявил себя республикой в знак протеста.","aliases":["Республика раковин","Конк","Конч"],"special":true},
 {"name":{"common":"Liberland","official":"Liberland"},"cca2":"XLIB","cca3":"XLIB","capital":[],"population":null,"area":null,"region":"Europe","translations":{"rus":{"common":"Либерленд"}},"latlng":[45.77,18.87],"flags":{"svg":"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Liberland.svg"},"status":"Самопровозглашённая микронация; не признана суверенным государством","fact":"Проект Либерленд провозгласили в 2015 году на спорном участке у Дуная между Хорватией и Сербией.","aliases":["Свободная Республика Либерленд"],"special":true},
-{"name":{"common":"Somaliland","official":"Somaliland"},"cca2":"XSOM","cca3":"XSOM","capital":["Харгейса"],"population":null,"area":null,"region":"Africa","translations":{"rus":{"common":"Сомалиленд"}},"latlng":[9.56,44.06],"flags":{"svg":"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Somaliland.svg"},"status":"Самоуправляемая территория; международное признание ограничено","fact":"Сомалиленд провозгласил независимость от Сомали в 1991 году.","aliases":["Somaliland"],"special":true},
-{"name":{"common":"Northern Cyprus","official":"Northern Cyprus"},"cca2":"XNCP","cca3":"XNCP","capital":["Северная Никосия"],"population":null,"area":null,"region":"Asia","translations":{"rus":{"common":"Северный Кипр"}},"latlng":[35.19,33.36],"flags":{"svg":"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Turkish%20Republic%20of%20Northern%20Cyprus.svg"},"status":"Частично признанное образование; признано Турцией","fact":"На острове Кипр есть две отдельно управляемые территории; Северный Кипр провозгласил независимость в 1983 году.","aliases":["N. Cyprus","ТРСК","Турецкая Республика Северного Кипра"],"special":true}
+{"name":{"common":"Somaliland","official":"Somaliland"},"cca2":"XSOM","cca3":"XSOM","capital":["Харгейса"],"population":null,"area":null,"region":"Africa","translations":{"rus":{"common":"Сомалиленд"}},"latlng":[9.56,44.06],"flags":{"svg":"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Somaliland.svg"},"status":"Самоуправляемая территория; международное признание ограничено","fact":"Сомалиленд провозгласил независимость от Сомали в 1991 году.","aliases":["Somaliland"],"special":true}
 ];
 const embeddedWorld = {"type":"Topology","objects":{"countries":{"type":"GeometryCollection","geometries":[
 {"type":"Polygon","arcs":[[0,1,2,3]],"id":"716","properties":{"name":"Zimbabwe"}},
