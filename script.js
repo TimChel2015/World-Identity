@@ -68,35 +68,21 @@ $("resetZoom").onclick = () => {
     .call(zoom.transform, d3.zoomIdentity);
 };
 
+// REST Countries v3.1 was retired; use a public archived country dataset.
 async function loadCountries() {
-  const fields = [
-    "name",
-    "cca2",
-    "cca3",
-    "ccn3",
-    "capital",
-    "population",
-    "region",
-    "flags",
-    "translations",
-    "area"
-  ].join(",");
-
-  const response = await fetch(
-    `https://restcountries.com/v3.1/all?fields=${fields}`
-  );
-
-  if (!response.ok) {
-    throw new Error("Не удалось загрузить данные стран");
+  const sources = [
+    'https://cdn.jsdelivr.net/gh/mariuspatru/restcountries@main/all-countries-v3.1.json',
+    'https://raw.githubusercontent.com/mariuspatru/restcountries/main/all-countries-v3.1.json'
+  ];
+  for (const url of sources) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (Array.isArray(data) && data.length >= 190 && data[0].cca3) return data;
+    } catch (error) { console.warn('Country data source unavailable', error); }
   }
-
-  const data = await response.json();
-
-  if (!Array.isArray(data)) {
-    throw new Error("Некорректные данные стран");
-  }
-
-  return data;
+  throw new Error('Не удалось загрузить данные стран');
 }
 
 async function loadWorld() {
@@ -145,6 +131,12 @@ async function loadWorld() {
       }
     });
 
+    // Add geographic markers for territories missing from the map geometry.
+    countries.forEach(country => {
+      if (!mappedCodes.has(country.cca3) && !smallLocations[country.cca3] && Array.isArray(country.latlng) && country.latlng.length === 2) {
+        smallLocations[country.cca3] = [country.latlng[1], country.latlng[0]];
+      }
+    });
     drawMap();
     drawSmallCountries();
 
